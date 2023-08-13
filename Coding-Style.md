@@ -1,14 +1,14 @@
 
 It is important to not only pay attention to errors, but also compiler and IDE warnings.
 ## Variables
-+ Initialize variables the closest to the scope they will be used in
++ Initialize variables the closest to the scope they will be used in.
 + Reduce the need for typecasting by correctly declaring the type of a variable. When necessary, do not use C-style casting `(int) var`, `int(var)`, use C++ `static_cast` instead.
 ```C++
 float error = 3.029;
 int floorError = static_cast<int>(error);
 ```
-+ Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remote, etc.
-+ `static` variables should be prepended with the `s_` prefix<br>
++ Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remotes, etc.
++ `static` variables should be prepended with the `s_` prefix.<br>
 ```C++
 static int s_count;
 ```
@@ -18,7 +18,7 @@ unsigned long dt_s;          // seconds
 unsigned long timeStart_m;   // milliseconds
 unsigned long elapsed_u;     // microseconds
 ```
-+ Create temporary local objects/variables when making several modifications to an array
++ Create temporary local objects/variables when making several modifications to an array.
 ```C++
 // ✅✅✅
 
@@ -65,25 +65,25 @@ unsigned long elapsed_u;     // microseconds
 <br>
 
 ## Functions
-+ `static` variables should be prepended with the `s_` prefix<br>
++ Reduce the need for typecasting by correctly declaring the function signature, or, in the rare case different signatures are required, by overloading the function.
++ `static` functions should be prepended with the `s_` prefix.<br>
 ```C++
 static void s_getFeedback(){/* ... */}
 ```
-+ Reduce the need for typecasting by correctly declaring the function signature, or, in the rare case different signatures are required, by overloading the function
-+ Use `inline` for very short and often called functions and operator overloading
++ Use `inline` for very short and often called functions and operator overloading.
 ```C++
 inline int operator>>(motorDataType data)                { return getData(data); }
 inline void setSpeedPID(float kP, float kI, float kD)    { pidSpeed.setPID(kP, kI, kD); }
 ```
-+ When needed, declare boolean debugging variables as default false parameters
++ When needed, declare boolean debugging variables as default false parameters.
 ```C++
 int calculateDerivative(int error, int lastError, int dt_m, bool debug = false){
 
     if(debug) {
-        printf("e: %i\n", error);
-        printf("le: %i\n", lastError);
-        printf("de: %i\n", error - lastError);
-        printf("dt (ms): %i\n", dt_m);
+        printf("e: %d\n", error);
+        printf("le: %d\n", lastError);
+        printf("de: %d\n", error - lastError);
+        printf("dt (ms): %d\n", dt_m);
     }
     return (error - lastError) / dt_m;
 }
@@ -100,7 +100,7 @@ int main(){
 <br>
 
 ## Classes vs Structs
-When you only need to store data always use `struct`s. Only use classes when you need to store data and need member functions.
+When you only need to store data always use `struct`s. Only use `class`es when you need to store data and need member functions.
 
 
 <br>
