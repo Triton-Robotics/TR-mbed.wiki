@@ -2,8 +2,13 @@
 While there is no strict coding style, this short guide aims to give you a few tips on how to make code easy to read, maintain, and refactor.
 ## Variables
 + Initialize variables the closest to the scope they will be used in
++ Reduce the need for typecasting by correctly declaring the type of a variable. When necessary, do not use C-style casting `(int) var`, `int(var)`, use C++ `static_cast` instead.
+```C++
+float error = 3.029;
+int floorError = static_cast<int>(error);
+```
 + Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remote, etc.
-+ `static` variables and functions should be prepended with the `s_` prefix<br>
++ `static` variables should be prepended with the `s_` prefix<br>
 ```C++
 static int s_count;
 ```
@@ -57,6 +62,14 @@ unsigned long elapsed_u;     // microseconds
 
     }
 ```
+<br>
+
+## Functions
++ `static` variables should be prepended with the `s_` prefix<br>
+```C++
+static void s_getFeedback(){/* ... */}
+```
++ Reduce the need for typecasting by correctly declaring the function signature, or, in the rare case different signatures are required, by overloading the function
 
 
 <br>
