@@ -1,5 +1,5 @@
 
-While there is no strict coding style, this short guide aims to give you a few tips on how to make code easy to read, maintain, and refactor.
+It is important to not only pay attention to errors, but also compiler and IDE warnings.
 ## Variables
 + Initialize variables the closest to the scope they will be used in
 + Reduce the need for typecasting by correctly declaring the type of a variable. When necessary, do not use C-style casting `(int) var`, `int(var)`, use C++ `static_cast` instead.
