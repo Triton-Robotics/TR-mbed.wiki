@@ -70,6 +70,30 @@ unsigned long elapsed_u;     // microseconds
 static void s_getFeedback(){/* ... */}
 ```
 + Reduce the need for typecasting by correctly declaring the function signature, or, in the rare case different signatures are required, by overloading the function
++ Use `inline` for very short and often called functions and operator overloading
+```C++
+inline int operator>>(motorDataType data)                { return getData(data); }
+inline void setSpeedPID(float kP, float kI, float kD)    { pidSpeed.setPID(kP, kI, kD); }
+```
++ When needed, declare boolean debugging variables as default false parameters
+```C++
+int calculateDerivative(int error, int lastError, int dt_m, bool debug = false){
+
+    if(debug) {
+        printf("e: %i\n", error);
+        printf("le: %i\n", lastError);
+        printf("de: %i\n", error - lastError);
+        printf("dt (ms): %i\n", dt_m);
+    }
+
+    return (error - lastError) / dt_m;
+}
+/*
+.
+.
+.
+*/
+```
 
 
 <br>
