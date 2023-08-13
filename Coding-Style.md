@@ -85,15 +85,22 @@ int calculateDerivative(int error, int lastError, int dt_m, bool debug = false){
         printf("de: %i\n", error - lastError);
         printf("dt (ms): %i\n", dt_m);
     }
-
     return (error - lastError) / dt_m;
 }
-/*
-.
-.
-.
-*/
+
+int main(){
+
+    calculateDerivative(6, 5, 1000);
+    calculateDerivative(6, 5, 1000, true);
+
+    return 0;
+
+}
 ```
+<br>
+
+## Classes vs Structs
+When you only need to store data always use `struct`s. Only use classes when you need to store data and need member functions.
 
 
 <br>
