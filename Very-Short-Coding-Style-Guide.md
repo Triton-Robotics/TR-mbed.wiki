@@ -8,11 +8,15 @@ float error = 3.029;
 int floorError = static_cast<int>(error);
 ```
 + Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remotes, etc.
++ Constants should be uppercase and defined with `constexpr`.
+```C++
+constexpr int TIMEOUT_MS = 400;
+```
 + `static` variables should be prepended with the `s_` prefix.<br>
 ```C++
 static int s_count;
 ```
-+ variables that hold data representing time should be postpended with the `_s`, `_m`, `_u`,... suffixes.
++ Variables that hold data representing time should be postpended with the `_s`, `_m`, `_u`,... suffixes.
 ```C++
 unsigned long dt_s;          // seconds
 unsigned long timeStart_m;   // milliseconds
