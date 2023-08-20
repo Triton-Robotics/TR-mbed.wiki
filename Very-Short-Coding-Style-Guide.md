@@ -8,6 +8,7 @@ float error = 3.029;
 int floorError = static_cast<int>(error);
 ```
 + Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remotes, etc.
++ Prefer references over pointers.
 + Constants should be uppercase and defined with `constexpr`.
 ```C++
 constexpr int TIMEOUT_MS = 400;
