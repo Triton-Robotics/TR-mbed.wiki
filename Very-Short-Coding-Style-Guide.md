@@ -70,7 +70,6 @@ unsigned long elapsed_u;     // microseconds
 <br>
 
 ## Functions
-+ Reduce the need for typecasting by correctly declaring the function signature, or, in the rare case different signatures are required, by overloading the function.
 + `static` functions should be prepended with the `s_` prefix.<br>
 ```C++
 static void s_getFeedback(){/* ... */}
@@ -104,9 +103,12 @@ int main(){
 ```
 <br>
 
-## Classes vs Structs
-When you only need to store data always use `struct`s. Only use `class`es when you need to store data and need member functions.
-
+## Classes, Structs
++ When only data storage is needed use `struct`s. Only use `class`es when you need to store data and need member functions.
++ Constructor parameters should have the same name as member variables, using `this` to differentiate them.
+```C++
+this -> name = name;
+```
 
 <br>
 <br>
