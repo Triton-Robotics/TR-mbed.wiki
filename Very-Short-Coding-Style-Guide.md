@@ -2,17 +2,21 @@
 It is important to not only pay attention to errors, but also compiler and IDE warnings.
 ## Variables
 + Initialize variables the closest to the scope they will be used in.
++ Prefer [list initialization](https://stackoverflow.com/questions/18222926/what-are-the-advantages-of-list-initialization-using-curly-braces) over any other alternative:
+```C++
+int value {10};
+```
 + Reduce the need for typecasting by correctly declaring the type of a variable. When necessary, do not use C-style casting `(int) var`, `int(var)`, use C++ `static_cast` instead.
 ```C++
-float error = 3.029;
-int floorError = static_cast<int>(error);
+float error {3.029};
+int floorError {static_cast<int>(error)};
 ```
 + Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remotes, etc.
 + Motor objects should have the `m_` prefix.
 + Prefer references over pointers.
 + Constants should be uppercase and defined with `constexpr`.
 ```C++
-constexpr int TIMEOUT_MS = 400;
+constexpr int TIMEOUT_MS {400};
 ```
 + `static` variables should be prepended with the `s_` prefix.<br>
 ```C++
