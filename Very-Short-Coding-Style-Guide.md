@@ -6,7 +6,7 @@ It is important to not only pay attention to errors, but also compiler and IDE w
 
 ## Memory
 Memory becomes especially important when running on an embedded device.
-+ No memory leaks.
++ Watch for memory leaks.
 + Use [references](https://www.geeksforgeeks.org/references-in-cpp/) if you are passing too much data throughout functions.
 
 ## Variables
