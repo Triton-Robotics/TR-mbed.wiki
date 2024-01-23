@@ -123,6 +123,8 @@ int main(){
 ```C++
 this -> name = name;
 ```
++Try your best to follow the [Orthodox Canonical Class Form](https://www.francescmm.com/orthodox-canonical-class-form/)
++ Try your best to follow [Resource Acquisition is Initialization](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization)
 
 <br>
 <br>
