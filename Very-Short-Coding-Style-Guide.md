@@ -1,5 +1,14 @@
 
 It is important to not only pay attention to errors, but also compiler and IDE warnings.
+
+## GitHub
++ No force `push`ing. Contact your leads if you are having conflicts.
+
+## Memory
+Memory becomes especially important when running on an embedded device.
++ No memory leaks.
++ Use [references](https://www.geeksforgeeks.org/references-in-cpp/) if you are passing too much data throughout functions.
+
 ## Variables
 + Initialize variables the closest to the scope they will be used in.
 + Prefer [list initialization](https://stackoverflow.com/questions/18222926/what-are-the-advantages-of-list-initialization-using-curly-braces) over any other alternative:
@@ -13,7 +22,7 @@ int floorError {static_cast<int>(error)};
 ```
 + Global variables should only be used for physical sensors and actuator `objects` e.g., motors, can busses, remotes, etc.
 + Motor objects should have the `m_` prefix.
-+ Prefer references over pointers.
++ Avoid pointers unless absolutely necessary. [References](https://www.geeksforgeeks.org/references-in-cpp/) should be your default.
 + Constants should be uppercase and defined with `constexpr`.
 ```C++
 constexpr int TIMEOUT_MS {400};
@@ -33,21 +42,21 @@ unsigned long elapsed_u;     // microseconds
 // ✅✅✅
 
     if(s_motorsExist[canBus][canID_0 / 4][canID_0 % 4]){
-        DJIMotor* motor = s_allMotors[canBus][canID_0 / 4][canID_0 % 4];
+        DJIMotor* m_motor = s_allMotors[canBus][canID_0 / 4][canID_0 % 4];
 
-        motor -> motorData[ANGLE]        = (int16_t)(receivedBytes[0] << 8 | receivedBytes[1]);
-        motor -> motorData[VELOCITY]     = (int16_t)(receivedBytes[2] << 8 | receivedBytes[3]);
-        motor -> motorData[TORQUE]       = (int16_t)(receivedBytes[4] << 8 | receivedBytes[5]);
-        motor -> motorData[TEMPERATURE]  = (int16_t) receivedBytes[6];
+        m_motor -> motorData[ANGLE]        = (int16_t)(receivedBytes[0] << 8 | receivedBytes[1]);
+        m_motor -> motorData[VELOCITY]     = (int16_t)(receivedBytes[2] << 8 | receivedBytes[3]);
+        m_motor -> motorData[TORQUE]       = (int16_t)(receivedBytes[4] << 8 | receivedBytes[5]);
+        m_motor -> motorData[TEMPERATURE]  = (int16_t) receivedBytes[6];
 
         if(debug)
-            motor -> printAllMotorData();
+            m_motor -> printAllMotorData();
 
-        motor -> timeSinceLastFeedback = us_ticker_read() / 1000 - motor -> timeOfLastFeedback;
-        motor -> timeOfLastFeedback = us_ticker_read() / 1000;
+        m_motor -> timeSinceLastFeedback = us_ticker_read() / 1000 - m_motor -> timeOfLastFeedback;
+        m_motor -> timeOfLastFeedback = us_ticker_read() / 1000;
 
-        if(motor -> motorData[TEMPERATURE] > 80)
-            printf("[WARNING] YOU HAVE A MOTOR [0x%x] ATTACHED THAT IS %d DEGREES CELSIUS ON BUS [%d] ID [%d], \"%s\" \n", msgID, motor -> motorData[TEMPERATURE], canBus + 1, motor -> motorID_0 + 1, motor -> name.c_str());
+        if(m_motor -> motorData[TEMPERATURE] > 80)
+            printf("[WARNING] YOU HAVE A MOTOR [0x%x] ATTACHED THAT IS %d DEGREES CELSIUS ON BUS [%d] ID [%d], \"%s\" \n", msgID, m_motor -> motorData[TEMPERATURE], canBus + 1, m_motor -> motorID_0 + 1, m_motor -> name.c_str());
 
     }
 ```
