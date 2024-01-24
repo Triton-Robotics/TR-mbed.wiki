@@ -14,6 +14,7 @@ Memory becomes especially important when running on an embedded device.
 <br>
 
 ## Variables
++ Use `camelCase` for variable naming.
 + Initialize variables the closest to the scope they will be used in.
 + Prefer [list initialization](https://stackoverflow.com/questions/18222926/what-are-the-advantages-of-list-initialization-using-curly-braces) over any other alternative:
 ```C++
