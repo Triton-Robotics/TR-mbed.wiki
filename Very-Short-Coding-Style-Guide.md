@@ -119,11 +119,21 @@ int main(){
 
 ## Classes, Structs
 + When only data storage is needed use `struct`s. Only use `class`es when you need to store data and need member functions.
-+ Constructor parameters should have the same name as member variables, using `this` to differentiate them.
++ Constructor parameters should have the same name as member variables plus a `_` postpended
++ Prefer [constructor member initializer lists](https://www.learncpp.com/cpp-tutorial/constructor-member-initializer-lists/)
 ```C++
-this -> name = name;
+class Foo{
+private:
+    int x;
+    int y;
+
+public:
+    explicit Foo(int x_ = 0, int y_ = 0) : x {x_}, y {y_} {
+        printf("constructed\n");
+    }
+};
 ```
-+ Try your best to follow the [Orthodox Canonical Class Form](https://www.francescmm.com/orthodox-canonical-class-form/)
++ Try your best to follow the [Orthodox Canonical Class Form](https://www.francescmm.com/orthodox-canonical-class-form/). Note that a constructor with default arguments for all arguments also counts as a default construtor, since it can be called with no arguments.
 + Try your best to follow [Resource Acquisition is Initialization](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization):
 
 "Resource allocation (or acquisition) is done during object creation (specifically initialization), by the constructor, while resource deallocation (release) is done during object destruction (specifically finalization), by the destructor. In other words, resource acquisition must succeed for initialization to succeed. Thus the resource is guaranteed to be held between when initialization finishes and finalization starts (holding the resources is a class invariant), and to be held only when the object is alive. Thus if there are no object leaks, there are no resource leaks."
@@ -132,5 +142,6 @@ this -> name = name;
 <br>
 <br
 
+For any questions contact `@Embedded TA` on Discord.
 For embedded setup go to [README](https://github.com/Triton-Robotics/TR-mbed/blob/main/README.md)
 
