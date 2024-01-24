@@ -4,11 +4,13 @@ It is important to not only pay attention to errors, but also compiler and IDE w
 ## GitHub
 + No force `push`ing. Contact your leads if you are having conflicts.
 + `commit` and `push` often. Ideally, every work session. This way changes are easy to track and do not pile up. 
+<br>
 
 ## Memory
 Memory becomes especially important when running on an embedded device.
 + Watch for memory leaks.
 + Use [references](https://www.geeksforgeeks.org/references-in-cpp/) if you are passing too much data throughout functions.
+<br>
 
 ## Variables
 + Initialize variables the closest to the scope they will be used in.
@@ -144,5 +146,6 @@ public:
 <br
 
 For any questions contact `@Embedded TA` on Discord.
+
 For embedded setup go to [README](https://github.com/Triton-Robotics/TR-mbed/blob/main/README.md)
 
