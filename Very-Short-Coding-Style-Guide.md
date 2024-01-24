@@ -38,7 +38,7 @@ unsigned long dt_s;          // seconds
 unsigned long timeStart_m;   // milliseconds
 unsigned long elapsed_u;     // microseconds
 ```
-+ Create temporary local objects/variables when making several modifications to an array.
++ Create temporary local (objects/variables)'s pointers/references when making several modifications to an array.
 ```C++
 // ✅✅✅
 
