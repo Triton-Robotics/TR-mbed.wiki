@@ -3,6 +3,7 @@ It is important to not only pay attention to errors, but also compiler and IDE w
 
 ## GitHub
 + No force `push`ing. Contact your leads if you are having conflicts.
++ `commit` and `push` often. Ideally, every work session. This way changes are easy to track and do not pile up. 
 
 ## Memory
 Memory becomes especially important when running on an embedded device.
