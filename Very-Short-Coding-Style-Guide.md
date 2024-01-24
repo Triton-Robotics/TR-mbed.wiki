@@ -2,9 +2,9 @@
 It is important to not only pay attention to errors, but also compiler and IDE warnings.
 
 ## GitHub
-+ No force `push`ing. Contact your leads if you are having conflicts.
 + Always `pull` before every work session.
-+ `commit` and `push` often. Ideally, every work session. This way changes are easy to track and do not pile up. 
++ `commit` and `push` often. Ideally, every work session. This way changes are easy to track and do not pile up.
++ No force `push`ing. Contact your leads if you are having conflicts.
 <br>
 
 ## Memory
