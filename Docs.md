@@ -5,6 +5,7 @@ Rather than docs, this page aims to talk about some things you probably didn't k
 ```C++
 DJIMotor m_indexer(7, CANHandler::CANBUS_1, GIMBLY, "INDEXER");
 ```
++ A lot of functions have a default `debug` parameter set to `false` which you can use to print debugging data.
 + Check if a motor is connected
 ```C++
 if(m_indexer.isConnected()) {/*...*/}
