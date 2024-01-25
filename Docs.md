@@ -1,5 +1,6 @@
-## DJIMotor Class
+Rather than docs, this page aims to talk about some things you probably didn't know you could do.
 
+## DJIMotor Class
 + Name the motors. This becomes useful when debugging and checking DJIMotor warnings.
 ```C++
 DJIMotor m_indexer(7, CANHandler::CANBUS_1, GIMBLY, "INDEXER");
