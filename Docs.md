@@ -53,5 +53,3 @@ For the latter two, you can pass an optional `debug` parameter to the static fun
 + We have a "smart" `s_calculateDeltaPhase(int target, int current, int max)` function that, considering a periodic domain (e.g., [0° 360°)), and given the target, current, and max "phase" it returns the smallest Δphase. Counterclockwise is positive, clockwise is negative.
 
 e.g., let us say we have a target 45°, current 0°, and max 360°. In this case the function would simply output +45°. Now let us say we have a target 300°, current 0°, and max 360°. In this case the function would output -60°, since this is the smallest Δphase.
-
-WIP...
