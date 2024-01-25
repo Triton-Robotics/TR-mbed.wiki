@@ -13,6 +13,11 @@ Memory becomes especially important when running on an embedded device.
 + Use [references](https://www.geeksforgeeks.org/references-in-cpp/) if you are passing too much data throughout functions.
 <br>
 
+## Code comments
++ The best (inline) comments are no comments. If your code is concise, readable, and self-explanatory, then there is no need for comments.
++ Comments can be useful to document `class` functions in the `.h`
+<br>
+
 ## Variables
 + Use `camelCase` for variable naming.
 + Initialize variables the closest to the scope they will be used in.
