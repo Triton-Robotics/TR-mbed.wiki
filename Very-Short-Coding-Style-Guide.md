@@ -14,7 +14,7 @@ Memory becomes especially important when running on an embedded device.
 <br>
 
 ## Code comments
-+ The best (inline) comments are no comments. If your code is concise, readable, and self-explanatory, then there is no need for comments.
++ The best (inline) comments are no comments. If your code is concise, readable, and self-explanatory, then there is no need for comments. Of course sometimes there is intrinsic complexity to algorithms we perform, be it mathematical, computational, memory, etc., in these cases comments are useful.
 + Comments can be useful to document `class` functions in the `.h`
 <br>
 
